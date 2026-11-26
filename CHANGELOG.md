@@ -8,7 +8,7 @@ versions may include behavior changes; JSON schema additions stay additive.
 
 ## [Unreleased]
 
-## [0.1.2] - 2026-11-19
+## [0.1.2] - 2026-11-26
 
 Dependency and CI maintenance patch. CLI output, JSON shape and `schemaVersion: 1` are unchanged.
 
@@ -18,9 +18,12 @@ Dependency and CI maintenance patch. CLI output, JSON shape and `schemaVersion: 
   (CVE-2023-54404: oversized arrays could exhaust memory). Config parsing now uses `prefault`
   and two-argument `z.record`; accepted config structure, section defaults, `.strict()`
   rejection and `version: 1` semantics are unchanged.
-- Upgrade `vitest` from 2.x to 5.1.1, clearing the dev-only test-server advisories
-  GHSA-5xrq-8626-4rwp and GHSA-9crc-q9x8-hgqq. CI runs `vitest run` only, so these servers
-  were never part of the published CLI.
+- Upgrade `vitest` from 2.x to 4.1.12 on the 4.x line. This clears the dev-only test-server
+  advisories GHSA-5xrq-8626-4rwp and GHSA-9crc-q9x8-hgqq, plus GHSA-qxg6-89mg-rqv8 and
+  GHSA-xp26-3454-mjgp fixed in 4.1.12, while keeping the project's Node 20 support
+  (`vitest` 4.1.x engines: `^20.0.0 || ^22.0.0 || >=24.0.0`; `vitest` 5 requires Node
+  `^22.12.0` or newer). CI runs `vitest run` only, so these servers were never part of the
+  published CLI.
 - After this release, both `npm audit --omit=dev` (runtime) and full `npm audit` report no
   known vulnerabilities.
 
